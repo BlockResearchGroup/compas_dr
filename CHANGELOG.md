@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+* Updated the development and CI lock to the shared COMPAS 3 Core revision.
+
 * Aligned numerical imports, plugin discovery and constraint serialization with COMPAS 3.
 * Updated the supported Python versions to 3.12–3.14 and added locked development tools.
 * Migrated the documentation build to MkDocs and updated solver annotations and docstrings.

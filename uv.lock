@@ -200,7 +200,7 @@ wheels = [
 [[package]]
 name = "compas"
 version = "3.0.0"
-source = { git = "https://github.com/compas-dev/compas.git?rev=9b1518f74fe7d0315626954d8b893756f8dae06d#9b1518f74fe7d0315626954d8b893756f8dae06d" }
+source = { git = "https://github.com/compas-dev/compas.git?rev=70aeb1e408772f0a84213c280658d4d594bf12ea#70aeb1e408772f0a84213c280658d4d594bf12ea" }
 dependencies = [
     { name = "mapbox-earcut" },
     { name = "networkx" },
@@ -241,7 +241,7 @@ docs = [
 
 [package.metadata]
 requires-dist = [
-    { name = "compas", git = "https://github.com/compas-dev/compas.git?rev=9b1518f74fe7d0315626954d8b893756f8dae06d" },
+    { name = "compas", git = "https://github.com/compas-dev/compas.git?rev=70aeb1e408772f0a84213c280658d4d594bf12ea" },
     { name = "numba", marker = "extra == 'hpc'" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "scipy", specifier = ">=1.11.4" },
