@@ -1,18 +1,10 @@
-import os
+from importlib.metadata import PackageNotFoundError as _PackageNotFoundError
+from importlib.metadata import version as _distribution_version
 
-__author__ = ["tom van mele"]
-__copyright__ = "ETH Zurich - Block Research Group"
-__license__ = "MIT License"
-__email__ = "tom.v.mele@gmail.com"
-__version__ = "0.3.1"
+__all__ = ["__version__"]
 
-
-HERE = os.path.dirname(__file__)
-
-HOME = os.path.abspath(os.path.join(HERE, "../../"))
-DATA = os.path.abspath(os.path.join(HOME, "data"))
-DOCS = os.path.abspath(os.path.join(HOME, "docs"))
-TEMP = os.path.abspath(os.path.join(HOME, "temp"))
-
-
-__all__ = ["HOME", "DATA", "DOCS", "TEMP"]
+try:
+    __version__ = _distribution_version("compas_dr")
+except _PackageNotFoundError:
+    # A source checkout without an installation has no distribution metadata.
+    __version__ = "0+unknown"

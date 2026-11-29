@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Organised the documentation assets, archived COMPAS 2 viewer scripts, and added the maintained example to the Pyright check.
 * Organised the maintained examples into named sections and formatted longer calls with one argument per line.
 * Simplified the loaded-network example to demonstrate solver inputs and results.
+* Made `pyproject.toml` the source for the distribution version. The package's `__version__` reads installed metadata.
 
 * Changed constraint location setter to not check for existence of attribute `projected`.
 * Changed plane projection to use closest point method.
@@ -31,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Removed the superseded reStructuredText pages and Sphinx configuration.
 * Removed the legacy Viewer examples and the `scripts/` and `notebooks/` folders.
 * Removed the unused `temp/` placeholder directory.
+* Removed repository-relative path constants and duplicate author, email, copyright, and license attributes from the package initializer.
 * Removed the obsolete Rhino install plugin and its package entry point.
 * Removed obsolete Python 2.7 compatibility imports, modernised legacy `super` calls, and documented the Python 3.12+ convention.
 * Removed the unconditional per-iteration print from `dr_constrained_numpy`. Use its callback to report progress.

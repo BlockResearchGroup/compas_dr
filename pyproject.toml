@@ -8,6 +8,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "compas_dr"
+version = "0.3.1"
 authors = [{ name = "tom van mele", email = "tom.v.mele@gmail.com" }]
 description = "Constrained form finding using the Dynamic Relaxation Method."
 keywords = ["form finding", "dynamic relaxation"]
@@ -15,7 +16,6 @@ license = "MIT"
 license-files = ["LICENSE"]
 readme = "README.md"
 requires-python = ">=3.12,<3.15"
-dynamic = ["version"]
 dependencies = [
     "compas>=3.0,<4",
     "numpy>=1.26",
@@ -65,9 +65,6 @@ package-dir = { "" = "src" }
 include-package-data = true
 zip-safe = false
 
-[tool.setuptools.dynamic]
-version = { attr = "compas_dr.__version__" }
-
 [tool.setuptools.packages.find]
 where = ["src"]
 
@@ -85,15 +82,15 @@ addopts = ["-ra", "--strict-markers", "--tb=short", "--import-mode=importlib"]
 # ============================================================================
 
 [tool.bumpversion]
-current_version = "0.3.1"
 message = "Bump version to {new_version}"
 commit = true
 tag = true
 
+# Keep the locked editable project version in step with project.version.
 [[tool.bumpversion.files]]
-filename = "src/compas_dr/__init__.py"
-search = "{current_version}"
-replace = "{new_version}"
+filename = "uv.lock"
+search = "name = \"compas-dr\"\nversion = \"{current_version}\"\nsource = {{ editable = \".\" }}"
+replace = "name = \"compas-dr\"\nversion = \"{new_version}\"\nsource = {{ editable = \".\" }}"
 
 [[tool.bumpversion.files]]
 filename = "CHANGELOG.md"
